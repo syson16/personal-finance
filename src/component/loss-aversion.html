@@ -1,0 +1,96 @@
+<main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+        <h1 class="h2">Loss Aversion</h1>
+    </div>
+
+    <div class="page-intro border rounded p-3 bg-body-tertiary mb-3">
+        <h2 class="h5">How much gain makes a possible loss feel acceptable?</h2>
+        <p class="mb-2">
+            A fair coin flip that can gain $100 or lose $100 has an expected value of $0. The math is neutral, but many people still reject it because the possible loss feels heavier than the possible gain.
+        </p>
+        <p class="mb-2">
+            This page demonstrates that pain indirectly. Raise the possible gain until the bet starts to feel worth taking. The gain you require reveals how strongly the $100 loss is being weighted.
+        </p>
+        <details>
+            <summary class="fw-semibold">More context</summary>
+            <p class="mt-2">
+                If you need a $200 possible gain before accepting a 50% chance of losing $100, your implied loss aversion ratio is 2.0x. In plain English, the $100 loss is doing about as much emotional work as a $200 gain.
+            </p>
+            <p class="mb-0">
+                In investing, this can make people reject positive expected-value risks, overpay for certainty, or sell winners too early because protecting gains feels more urgent than letting the odds play out.
+            </p>
+        </details>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-lg-4">
+            <form id="loss-aversion-form" class="border rounded p-3 bg-body-tertiary">
+                <div class="mb-3">
+                    <label for="loss-aversion-gain" class="form-label">Possible gain</label>
+                    <div class="input-group mb-2">
+                        <span class="input-group-text">$</span>
+                        <input type="number" class="form-control" id="loss-aversion-gain-input" value="200" min="50" max="500" step="10">
+                    </div>
+                    <input type="range" class="form-range" id="loss-aversion-gain" min="50" max="500" step="10" value="200">
+                </div>
+                <div class="mb-3">
+                    <label for="loss-aversion-loss" class="form-label">Possible loss</label>
+                    <div class="input-group mb-2">
+                        <span class="input-group-text">$</span>
+                        <input type="number" class="form-control" id="loss-aversion-loss-input" value="100" min="10" max="300" step="10">
+                    </div>
+                    <input type="range" class="form-range" id="loss-aversion-loss" min="10" max="300" step="10" value="100">
+                </div>
+                <div class="mb-3">
+                    <label for="loss-aversion-pain" class="form-label">Loss pain multiplier</label>
+                    <div class="input-group mb-2">
+                        <input type="number" class="form-control" id="loss-aversion-pain-input" value="2" min="1" max="5" step="0.1">
+                        <span class="input-group-text">x</span>
+                    </div>
+                    <input type="range" class="form-range" id="loss-aversion-pain" min="1" max="5" step="0.1" value="2">
+                </div>
+                <button type="button" class="btn btn-outline-secondary w-100" id="loss-aversion-reset">Reset</button>
+            </form>
+        </div>
+
+        <div class="col-lg-8">
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <div class="border rounded p-3 h-100">
+                        <div class="text-body-secondary small">Expected value</div>
+                        <div class="h4 mb-0" id="loss-aversion-expected-value">$0</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="border rounded p-3 h-100">
+                        <div class="text-body-secondary small">Emotional value</div>
+                        <div class="h4 mb-0" id="loss-aversion-emotional-value">$0</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="border border-warning rounded p-3 h-100 bg-warning-subtle">
+                        <div class="text-body-secondary small">Implied ratio</div>
+                        <div class="h4 mb-0" id="loss-aversion-ratio">2.0x</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border border-warning-subtle rounded p-3 mb-4 bg-warning-subtle">
+                <div class="text-body-secondary small">What the choice reveals</div>
+                <div class="h4 mb-1" id="loss-aversion-note">A $100 loss is being treated like a $200 gain.</div>
+                <p class="mb-0" id="loss-aversion-detail">The bet has positive expected value, but the emotional value is near zero because the loss is weighted 2.0x.</p>
+            </div>
+
+            <div class="border rounded p-3">
+                <div class="d-flex justify-content-between flex-wrap gap-2 mb-3">
+                    <div>
+                        <div class="text-body-secondary small">50/50 coin flip</div>
+                        <h2 class="h5 mb-0" id="loss-aversion-chart-title">Math value vs emotional value</h2>
+                    </div>
+                    <span class="badge text-bg-secondary align-self-start" id="loss-aversion-choice-badge">Feels borderline</span>
+                </div>
+                <canvas class="w-100" id="lossAversionChart" width="900" height="360"></canvas>
+            </div>
+        </div>
+    </div>
+</main>

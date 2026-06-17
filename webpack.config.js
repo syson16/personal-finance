@@ -17,7 +17,8 @@ module.exports = {
     drawdownRecovery: './src/js/drawdown-recovery.js',
     getRichOnce: './src/js/get-rich-once.js',
     sequenceOfReturns: './src/js/sequence-of-returns.js',
-    prospectTheory: './src/js/prospect-theory.js'
+    prospectTheory: './src/js/prospect-theory.js',
+    lossAversion: './src/js/loss-aversion.js'
   },
   output: {
     filename: '[name].js',
@@ -73,6 +74,11 @@ module.exports = {
       filename: 'prospect-theory.html',
       template: './src/prospect-theory.html',
       chunks: ['main', 'prospectTheory']
+    }),
+    new HtmlWebpackPlugin({
+      filename: 'loss-aversion.html',
+      template: './src/loss-aversion.html',
+      chunks: ['main', 'lossAversion']
     }),
     new MiniCssExtractPlugin({ filename: 'main.css' }),
     new CopyWebpackPlugin({
