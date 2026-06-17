@@ -6,19 +6,68 @@ const HtmlWebpackPlugin = require('html-webpack-plugin')
 const CopyWebpackPlugin = require('copy-webpack-plugin')
 const MiniCssExtractPlugin = require('mini-css-extract-plugin')
 
+const lessonPages = [
+  {
+    filename: 'index.html',
+    template: './src/index.html',
+    entryName: 'gamblersRuin',
+    entryPath: './src/js/gamblers-ruin.js'
+  },
+  {
+    filename: 'compound-interest.html',
+    template: './src/pages/compound-interest.html',
+    entryName: 'compoundInterest',
+    entryPath: './src/js/compound-interest.js'
+  },
+  {
+    filename: 'growth-comparison.html',
+    template: './src/pages/growth-comparison.html',
+    entryName: 'growthComparison',
+    entryPath: './src/js/growth-comparison.js'
+  },
+  {
+    filename: 'volatility-drag.html',
+    template: './src/pages/volatility-drag.html',
+    entryName: 'volatilityDrag',
+    entryPath: './src/js/volatility-drag.js'
+  },
+  {
+    filename: 'drawdown-recovery.html',
+    template: './src/pages/drawdown-recovery.html',
+    entryName: 'drawdownRecovery',
+    entryPath: './src/js/drawdown-recovery.js'
+  },
+  {
+    filename: 'get-rich-once.html',
+    template: './src/pages/get-rich-once.html',
+    entryName: 'getRichOnce',
+    entryPath: './src/js/get-rich-once.js'
+  },
+  {
+    filename: 'sequence-of-returns.html',
+    template: './src/pages/sequence-of-returns.html',
+    entryName: 'sequenceOfReturns',
+    entryPath: './src/js/sequence-of-returns.js'
+  },
+  {
+    filename: 'prospect-theory.html',
+    template: './src/pages/prospect-theory.html',
+    entryName: 'prospectTheory',
+    entryPath: './src/js/prospect-theory.js'
+  },
+  {
+    filename: 'loss-aversion.html',
+    template: './src/pages/loss-aversion.html',
+    entryName: 'lossAversion',
+    entryPath: './src/js/loss-aversion.js'
+  }
+]
+
 module.exports = {
   mode: 'development',
   entry: {
     main: './src/js/main.js',
-    gamblersRuin: './src/js/gamblers-ruin.js',
-    compoundInterest: './src/js/compound-interest.js',
-    growthComparison: './src/js/growth-comparison.js',
-    volatilityDrag: './src/js/volatility-drag.js',
-    drawdownRecovery: './src/js/drawdown-recovery.js',
-    getRichOnce: './src/js/get-rich-once.js',
-    sequenceOfReturns: './src/js/sequence-of-returns.js',
-    prospectTheory: './src/js/prospect-theory.js',
-    lossAversion: './src/js/loss-aversion.js'
+    ...Object.fromEntries(lessonPages.map((page) => [page.entryName, page.entryPath]))
   },
   output: {
     filename: '[name].js',
@@ -36,50 +85,11 @@ module.exports = {
     hot: true
   },
   plugins: [
-    new HtmlWebpackPlugin({
-      template: './src/index.html',
-      chunks: ['main', 'gamblersRuin']
-    }),
-    new HtmlWebpackPlugin({
-      filename: 'compound-interest.html',
-      template: './src/compound-interest.html',
-      chunks: ['main', 'compoundInterest']
-    }),
-    new HtmlWebpackPlugin({
-      filename: 'growth-comparison.html',
-      template: './src/growth-comparison.html',
-      chunks: ['main', 'growthComparison']
-    }),
-    new HtmlWebpackPlugin({
-      filename: 'volatility-drag.html',
-      template: './src/volatility-drag.html',
-      chunks: ['main', 'volatilityDrag']
-    }),
-    new HtmlWebpackPlugin({
-      filename: 'drawdown-recovery.html',
-      template: './src/drawdown-recovery.html',
-      chunks: ['main', 'drawdownRecovery']
-    }),
-    new HtmlWebpackPlugin({
-      filename: 'get-rich-once.html',
-      template: './src/get-rich-once.html',
-      chunks: ['main', 'getRichOnce']
-    }),
-    new HtmlWebpackPlugin({
-      filename: 'sequence-of-returns.html',
-      template: './src/sequence-of-returns.html',
-      chunks: ['main', 'sequenceOfReturns']
-    }),
-    new HtmlWebpackPlugin({
-      filename: 'prospect-theory.html',
-      template: './src/prospect-theory.html',
-      chunks: ['main', 'prospectTheory']
-    }),
-    new HtmlWebpackPlugin({
-      filename: 'loss-aversion.html',
-      template: './src/loss-aversion.html',
-      chunks: ['main', 'lossAversion']
-    }),
+    ...lessonPages.map((page) => new HtmlWebpackPlugin({
+      filename: page.filename,
+      template: page.template,
+      chunks: ['main', page.entryName]
+    })),
     new MiniCssExtractPlugin({ filename: 'main.css' }),
     new CopyWebpackPlugin({
       patterns: [
