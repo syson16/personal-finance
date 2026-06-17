@@ -60,6 +60,12 @@ const lessonPages = [
     template: './src/pages/loss-aversion.html',
     entryName: 'lossAversion',
     entryPath: './src/js/loss-aversion.js'
+  },
+  {
+    filename: 'anchoring-bias.html',
+    template: './src/pages/anchoring-bias.html',
+    entryName: 'anchoringBias',
+    entryPath: './src/js/anchoring-bias.js'
   }
 ]
 

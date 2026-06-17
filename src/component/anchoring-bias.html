@@ -1,0 +1,101 @@
+<main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+        <h1 class="h2">Anchoring Bias</h1>
+    </div>
+
+    <div class="page-intro border rounded p-3 bg-body-tertiary mb-3">
+        <h2 class="h5">Why your purchase price is not a decision rule</h2>
+        <p class="mb-2">
+            Anchoring happens when the first number in your head becomes too important. In investing, that number is often the price you paid.
+        </p>
+        <p class="mb-2">
+            If you bought at $100 and the asset is now $72, it is tempting to say, "I will wait until I break even." But the market does not care where you bought. The useful question is whether you would buy it today.
+        </p>
+        <details>
+            <summary class="fw-semibold">More context</summary>
+            <p class="mt-2">
+                The anchor can turn a current decision into a personal scoreboard. You stop asking what the asset is worth now and start asking how far it is from making you feel whole.
+            </p>
+            <p class="mb-0">
+                This page separates the backward-looking anchor from the forward-looking estimate. The gap between current price and fair value is what matters for today's decision.
+            </p>
+        </details>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-lg-4">
+            <form id="anchoring-form" class="border rounded p-3 bg-body-tertiary">
+                <div class="mb-3">
+                    <label for="anchoring-purchase" class="form-label">Purchase price</label>
+                    <div class="input-group">
+                        <span class="input-group-text">$</span>
+                        <input type="number" class="form-control" id="anchoring-purchase" value="100" min="1" max="500" step="1">
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="anchoring-current" class="form-label">Current price</label>
+                    <div class="input-group">
+                        <span class="input-group-text">$</span>
+                        <input type="number" class="form-control" id="anchoring-current" value="72" min="1" max="500" step="1">
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="anchoring-fair" class="form-label">Estimated fair value</label>
+                    <div class="input-group">
+                        <span class="input-group-text">$</span>
+                        <input type="number" class="form-control" id="anchoring-fair" value="84" min="1" max="500" step="1">
+                    </div>
+                </div>
+                <div class="mb-0">
+                    <label for="anchoring-shares" class="form-label">Shares owned</label>
+                    <input type="number" class="form-control" id="anchoring-shares" value="100" min="1" max="10000" step="1">
+                </div>
+            </form>
+            <div class="border rounded p-3 mt-3">
+                <h2 class="h5">Two questions</h2>
+                <p class="mb-2"><strong>Anchored:</strong> How far am I from getting back to my purchase price?</p>
+                <p class="mb-0"><strong>Rational:</strong> Would I buy this today at the current price?</p>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <div class="border rounded p-3 h-100">
+                        <div class="text-body-secondary small">Unrealized result</div>
+                        <div class="h4 mb-0" id="anchoring-unrealized">-$2,800</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="border rounded p-3 h-100">
+                        <div class="text-body-secondary small">Upside to fair value</div>
+                        <div class="h4 mb-0" id="anchoring-upside">16.7%</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="border rounded p-3 h-100">
+                        <div class="text-body-secondary small">Upside to anchor</div>
+                        <div class="h4 mb-0" id="anchoring-to-anchor">38.9%</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border border-info-subtle rounded p-3 mb-4 bg-info-subtle">
+                <div class="text-body-secondary small">Decision frame</div>
+                <div class="h4 mb-1" id="anchoring-note">The purchase price is behind you. Fair value is the forward-looking estimate.</div>
+                <p class="mb-0" id="anchoring-detail">At $72, this looks attractive only if your fair value estimate is above today's price.</p>
+            </div>
+
+            <div class="border rounded p-3">
+                <div class="d-flex justify-content-between flex-wrap gap-2 mb-3">
+                    <div>
+                        <div class="text-body-secondary small">Price comparison</div>
+                        <h2 class="h5 mb-0">Anchor vs today</h2>
+                    </div>
+                    <span class="badge text-bg-secondary align-self-start" id="anchoring-badge">Evaluate today</span>
+                </div>
+                <canvas class="w-100" id="anchoringBiasChart" width="900" height="360"></canvas>
+            </div>
+        </div>
+    </div>
+</main>
