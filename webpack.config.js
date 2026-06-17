@@ -50,6 +50,12 @@ const lessonPages = [
     entryPath: './src/js/sequence-of-returns.js'
   },
   {
+    filename: 'ergodicity.html',
+    template: './src/pages/ergodicity.html',
+    entryName: 'ergodicity',
+    entryPath: './src/js/ergodicity.js'
+  },
+  {
     filename: 'prospect-theory.html',
     template: './src/pages/prospect-theory.html',
     entryName: 'prospectTheory',
