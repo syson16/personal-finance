@@ -16,7 +16,8 @@ module.exports = {
     volatilityDrag: './src/js/volatility-drag.js',
     drawdownRecovery: './src/js/drawdown-recovery.js',
     getRichOnce: './src/js/get-rich-once.js',
-    sequenceOfReturns: './src/js/sequence-of-returns.js'
+    sequenceOfReturns: './src/js/sequence-of-returns.js',
+    prospectTheory: './src/js/prospect-theory.js'
   },
   output: {
     filename: '[name].js',
@@ -67,6 +68,11 @@ module.exports = {
       filename: 'sequence-of-returns.html',
       template: './src/sequence-of-returns.html',
       chunks: ['main', 'sequenceOfReturns']
+    }),
+    new HtmlWebpackPlugin({
+      filename: 'prospect-theory.html',
+      template: './src/prospect-theory.html',
+      chunks: ['main', 'prospectTheory']
     }),
     new MiniCssExtractPlugin({ filename: 'main.css' }),
     new CopyWebpackPlugin({

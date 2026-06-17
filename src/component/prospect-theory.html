@@ -1,0 +1,137 @@
+<main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+        <h1 class="h2">Prospect Theory</h1>
+    </div>
+
+    <div class="page-intro border rounded p-3 bg-body-tertiary mb-3">
+        <h2 class="h5">Why certainty feels different from expected value</h2>
+        <p class="mb-2">
+            People often become risk-averse when a profit is framed as a gain. A guaranteed smaller gain can feel better than a gamble with a slightly higher expected value.
+        </p>
+        <p class="mb-2">
+            The same person can become risk-seeking when the choice is framed as a loss. A risky loss can feel attractive because it leaves a chance of losing nothing, even when its expected value is worse.
+        </p>
+        <details>
+            <summary class="fw-semibold">More context</summary>
+            <p class="mt-2">
+                This is the reflection effect from prospect theory: people tend to prefer certainty for gains, but prefer gambles for losses. The math can point one way while the emotional frame pulls the other.
+            </p>
+            <p class="mb-0">
+                In investing, the pattern can show up as selling winners too quickly to lock in a sure profit, then holding losers too long because realizing the loss feels worse than taking more risk.
+            </p>
+        </details>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-xl-6">
+            <section class="border rounded p-3 h-100 bg-body-tertiary prospect-choice-panel" aria-labelledby="gain-frame-title">
+                <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
+                    <div>
+                        <div class="text-body-secondary small">Profit frame</div>
+                        <h2 class="h4 mb-0" id="gain-frame-title">Choose a gain</h2>
+                    </div>
+                    <span class="badge text-bg-success">Certainty effect</span>
+                </div>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="prospect-option border border-success rounded p-3 h-100 bg-success-subtle" for="gain-safe">
+                            <input class="form-check-input prospect-choice" type="radio" name="gain-choice" id="gain-safe" value="gain-safe" checked>
+                            <span class="d-block text-body-secondary small mt-2">Option A</span>
+                            <span class="d-block h4 text-success mb-2">100% chance to gain $240</span>
+                            <span class="d-block">Expected value: <strong>$240</strong></span>
+                        </label>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="prospect-option border rounded p-3 h-100" for="gain-risky">
+                            <input class="form-check-input prospect-choice" type="radio" name="gain-choice" id="gain-risky" value="gain-risky">
+                            <span class="d-block text-body-secondary small mt-2">Option B</span>
+                            <span class="d-block h4 mb-2">25% chance to gain $1,000</span>
+                            <span class="d-block">Expected value: <strong>$250</strong></span>
+                        </label>
+                    </div>
+                </div>
+                <div class="border rounded p-3 mt-3 bg-body">
+                    <div class="text-body-secondary small">Typical pull</div>
+                    <p class="mb-0" id="gain-choice-note">The guaranteed profit feels cleaner, even though the gamble has the higher expected value.</p>
+                </div>
+            </section>
+        </div>
+
+        <div class="col-xl-6">
+            <section class="border rounded p-3 h-100 bg-body-tertiary prospect-choice-panel" aria-labelledby="loss-frame-title">
+                <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
+                    <div>
+                        <div class="text-body-secondary small">Loss frame</div>
+                        <h2 class="h4 mb-0" id="loss-frame-title">Choose a loss</h2>
+                    </div>
+                    <span class="badge text-bg-danger">Reflection effect</span>
+                </div>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="prospect-option border rounded p-3 h-100" for="loss-safe">
+                            <input class="form-check-input prospect-choice" type="radio" name="loss-choice" id="loss-safe" value="loss-safe">
+                            <span class="d-block text-body-secondary small mt-2">Option A</span>
+                            <span class="d-block h4 mb-2">100% chance to lose $750</span>
+                            <span class="d-block">Expected value: <strong>-$750</strong></span>
+                        </label>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="prospect-option border border-danger rounded p-3 h-100 bg-danger-subtle" for="loss-risky">
+                            <input class="form-check-input prospect-choice" type="radio" name="loss-choice" id="loss-risky" value="loss-risky" checked>
+                            <span class="d-block text-body-secondary small mt-2">Option B</span>
+                            <span class="d-block h4 text-danger mb-2">80% chance to lose $1,000</span>
+                            <span class="d-block">Expected value: <strong>-$800</strong></span>
+                        </label>
+                    </div>
+                </div>
+                <div class="border rounded p-3 mt-3 bg-body">
+                    <div class="text-body-secondary small">Typical pull</div>
+                    <p class="mb-0" id="loss-choice-note">The risky loss feels tempting because there is still a 20% chance to lose nothing, even though the expected value is worse.</p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-4">
+            <div class="border rounded p-3 h-100">
+                <h2 class="h5">What this demonstrates</h2>
+                <div class="table-responsive">
+                    <table class="table table-sm align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th scope="col">Frame</th>
+                                <th scope="col">Emotional preference</th>
+                                <th scope="col">Expected-value preference</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Gain</td>
+                                <td>Guaranteed $240</td>
+                                <td>Risky $250 EV</td>
+                            </tr>
+                            <tr>
+                                <td>Loss</td>
+                                <td>Risky -$800 EV</td>
+                                <td>Guaranteed -$750</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-8">
+            <div class="border rounded p-3">
+                <div class="d-flex justify-content-between flex-wrap gap-2 mb-3">
+                    <div>
+                        <div class="text-body-secondary small">Expected value by option</div>
+                        <h2 class="h5 mb-0">The preferred choice is not always the mathematical one</h2>
+                    </div>
+                    <button type="button" class="btn btn-outline-secondary btn-sm" id="prospect-reset">Reset choices</button>
+                </div>
+                <canvas class="w-100" id="prospectTheoryChart" width="900" height="360"></canvas>
+            </div>
+        </div>
+    </div>
+</main>

@@ -268,3 +268,19 @@
     transform: translate(-50%, -50%);
     box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .25);
   }
+
+  .prospect-option {
+    display: block;
+    cursor: pointer;
+    transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+  }
+
+  .prospect-option:hover,
+  .prospect-option-selected {
+    box-shadow: 0 .35rem 1rem rgba(0, 0, 0, .18);
+    transform: translateY(-1px);
+  }
+
+  .prospect-choice-panel .badge {
+    white-space: normal;
+  }
