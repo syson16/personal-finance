@@ -201,6 +201,14 @@
   }
 
   @media (max-width: 767.98px) {
+    .bd-mode-toggle {
+      top: 3.75rem;
+      right: 1rem;
+      bottom: auto !important;
+      margin-right: 0 !important;
+      margin-bottom: 0 !important;
+    }
+
     main:has(.interactive-action-bar) {
       padding-bottom: 6rem;
     }
